@@ -294,11 +294,8 @@
         if (forceStaging) {
           return callResolve(STAGING_RESOLVE_URL, code);
         }
-        return callResolve(PROD_RESOLVE_URL, code).catch(function (err) {
-          if (err && (err.httpStatus === 404 || err.httpStatus === 403)) {
-            return callResolve(STAGING_RESOLVE_URL, code);
-          }
-          throw err;
+        return callResolve(PROD_RESOLVE_URL, code).catch(function () {
+          return callResolve(STAGING_RESOLVE_URL, code);
         });
       }
 
